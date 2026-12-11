@@ -22,6 +22,4 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-## Brand and example artwork
-
-The Hanyuan brand preset is based on https://hanyuanai.com/ . Brand marks and product screenshots are included as design references and are not covered by the Lucide license. Fonts and third-party application binaries are not distributed in this repository.
+Fonts and third-party application binaries are not distributed in this repository.

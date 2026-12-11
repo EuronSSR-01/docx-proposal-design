@@ -119,7 +119,9 @@ body{{font-family:"{f['body']}","PingFang SC",sans-serif;color:var(--ink);-webki
     def cover(self, hero=None, title=None, sub='', company='', date='', hero_pos='50% 50%'):
         """cover_bg = the artwork behind the live text. hero = a 16:9 picture for the lower half of the panel (optional).
         With a title, cover_preview is rendered too: the same page with the text drawn in, for a quick look."""
-        logo = uri(self.brand_dir / self.brand['logo']['dark'])
+        logos = self.brand.get('logo', {})
+        logo_html = (f'<img src="{uri(self.brand_dir / logos["dark"])}" '
+                     f'style="position:absolute;left:{PX}cm;top:1.95cm;height:1.12cm">') if logos.get('dark') else ''
         css = """
         .page{position:relative;width:21cm;height:29.7cm;background:#fff;overflow:hidden}
         .panel{position:absolute;border-radius:.5cm;overflow:hidden;background:linear-gradient(158deg,var(--brand-light) 0%,var(--brand) 34%,var(--deep) 78%,var(--deeper) 100%)}
@@ -137,8 +139,9 @@ body{{font-family:"{f['body']}","PingFang SC",sans-serif;color:var(--ink);-webki
             art = (f'<div class="hero" style="height:{HH}cm"><img src="{uri(hero)}" style="object-position:{hero_pos}">'
                    '<div class="fade"></div></div>')
         else:
-            art = (f'<div class="ring r4"></div><div class="ring r5"></div>'
-                   f'<img class="mark" src="{uri(self.brand_dir / self.brand["logo"]["symbolGhost"])}">')
+            art = '<div class="ring r4"></div><div class="ring r5"></div>'
+            if logos.get('symbolGhost'):
+                art += f'<img class="mark" src="{uri(self.brand_dir / logos["symbolGhost"])}">'
         for name, preview in (('cover_preview', True), ('cover_bg', False)):
             if preview and not title:
                 continue
@@ -151,7 +154,7 @@ body{{font-family:"{f['body']}","PingFang SC",sans-serif;color:var(--ink);-webki
                 <div style="position:absolute;right:{PX}cm;top:27.25cm;color:var(--muted);font-size:10.5pt">{date}</div>"""
             body = f"""
             <div class="page">
-              <img src="{logo}" style="position:absolute;left:{PX}cm;top:1.95cm;height:1.12cm">
+              {logo_html}
               <div class="panel" style="left:{PX}cm;top:{PT}cm;width:{PW}cm;height:{PH}cm">
                 <div class="glow"></div><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
                 {art}
@@ -176,7 +179,10 @@ body{{font-family:"{f['body']}","PingFang SC",sans-serif;color:var(--ink);-webki
         for n in range(1, chapters + 1):
             self.deco(f'deco_{n:02d}', f'<div style="position:absolute;right:.05cm;top:-.44cm;font-size:84pt;{self.ghost}">{n:02d}</div>')
         self.deco('deco_toc', f'<div style="position:absolute;right:.05cm;top:.36cm;font-size:46pt;{self.ghost}">Contents</div>')
-        self.deco('deco_about', f'<img src="{uri(self.brand_dir / self.brand["logo"]["symbolGhost"])}" style="position:absolute;right:.05cm;top:.16cm;height:1.95cm">')
+        symbol = self.brand.get('logo', {}).get('symbolGhost')
+        ghost_html = (f'<img src="{uri(self.brand_dir / symbol)}" '
+                      'style="position:absolute;right:.05cm;top:.16cm;height:1.95cm">') if symbol else ''
+        self.deco('deco_about', ghost_html)
 
     # ── numbered step flow: circles on a rail ──
     def flow(self, name, eyebrow, steps, groups=None, height=None):
@@ -342,8 +348,12 @@ body{{font-family:"{f['body']}","PingFang SC",sans-serif;color:var(--ink);-webki
         for i, ic in enumerate((self.brand.get('about') or {}).get('icons', []), 1):
             self.tile(f'ic_about{i}', ic)
         for key, dst, w in [('dark', 'logo_dark', 900), ('light', 'logo_light', 1200)]:
+            source = self.brand.get('logo', {}).get(key)
+            if not source:
+                self.manifest.pop(dst, None)
+                continue
             if self.wanted(dst):
-                im = Image.open(self.brand_dir / self.brand['logo'][key])
+                im = Image.open(self.brand_dir / source)
                 im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
                 im.save(self.out / f'{dst}.png')
                 self.manifest[dst] = {'file': f'{dst}.png', 'ratio': im.width / im.height}

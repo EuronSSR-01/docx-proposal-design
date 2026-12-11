@@ -25,7 +25,7 @@ def brand_dir(doc_dir, spec=None):
     """spec.brand = name of a preset in assets/brands, or a folder path relative to the document's work folder."""
     doc_dir = pathlib.Path(doc_dir)
     spec = spec if spec is not None else read_json(doc_dir / 'spec.json')
-    name = spec.get('brand', 'hanyuan')
+    name = spec.get('brand', 'default')
     for cand in (doc_dir / name, pathlib.Path(name), BRANDS / name):
         if (cand / 'brand.json').exists():
             return cand.resolve()

@@ -1,0 +1,41 @@
+{
+  "name": "Neutral",
+  "company": "",
+  "source": "Generic grayscale theme",
+  "colors": {
+    "ink": "#202020",
+    "brand": "#343434",
+    "brandLight": "#4A4A4A",
+    "deep": "#292929",
+    "deeper": "#1C1C1C",
+    "tileDeep": "#303030",
+    "coverFade": "#333333",
+    "glow": "#A0A0A0",
+    "mid": "#787878",
+    "soft": "#BDBDBD",
+    "softLine": "#D0D0D0",
+    "line": "#DADADA",
+    "tint": "#EBEBEB",
+    "tintLine": "#D0D0D0",
+    "bg": "#F3F3F3",
+    "paper": "#FAFAFA",
+    "ghost": "#E9E9E9",
+    "amber": "#A8A8A8",
+    "amberShade": "#595959",
+    "amberLight": "#DADADA",
+    "amberSoft": "#ECECEC",
+    "amberSoftLine": "#CCCCCC",
+    "muted": "#666666",
+    "body": "#333333",
+    "white": "#FFFFFF",
+    "bandMuted": "#D2D2D2"
+  },
+  "fonts": {
+    "body": "微软雅黑",
+    "light": "微软雅黑 Light",
+    "number": "Cambria",
+    "header": "华文细黑",
+    "quote": "Segoe UI"
+  },
+  "logo": {}
+}

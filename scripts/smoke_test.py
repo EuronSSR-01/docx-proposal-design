@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """End-to-end test of the toolchain on a small generated document (about two minutes).
 
-usage: python smoke_test.py [work dir] [--brand=<preset>]     default: a folder in the system temp directory, brand hanyuan
+usage: python smoke_test.py [work dir] [--brand=<preset>]     default: a folder in the system temp directory, brand default
 Creates a sample .docx (headings, lists, inline bold, two tables, a picture), then runs
 init_doc -> make_art -> pipeline (--wps when both Word and WPS are installed) -> verify_text.
 """
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 
 utf8_stdout()
 args = [x for x in sys.argv[1:] if not x.startswith('--')]
-brand = next((x.split('=', 1)[1] for x in sys.argv[1:] if x.startswith('--brand=')), 'hanyuan')
+brand = next((x.split('=', 1)[1] for x in sys.argv[1:] if x.startswith('--brand=')), 'default')
 root = pathlib.Path(args[0]).resolve() if args else pathlib.Path(tempfile.mkdtemp(prefix='docx-design-smoke-'))
 root.mkdir(parents=True, exist_ok=True)
 src, work = root / 'sample.docx', root / 'work'

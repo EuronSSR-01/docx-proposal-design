@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Start work on a document: extract the source, render it for inspection, and write a first spec.json and art.py.
 
-usage: python init_doc.py <source.docx> <work dir> [--brand hanyuan] [--h1 "style"] [--h2 "style"] [--h3 "style"] [--force]
+usage: python init_doc.py <source.docx> <work dir> [--brand default] [--h1 "style"] [--h2 "style"] [--h3 "style"] [--force]
 
   <work dir>/content/         content.json + media/   the source text, verbatim
   <work dir>/source.pdf       the source as it looks today      } look at these first:
@@ -21,7 +21,7 @@ utf8_stdout()
 ap = argparse.ArgumentParser()
 ap.add_argument('src')
 ap.add_argument('work')
-ap.add_argument('--brand', default='hanyuan')
+ap.add_argument('--brand', default='default')
 ap.add_argument('--force', action='store_true')
 for n in (1, 2, 3):
     ap.add_argument(f'--h{n}', action='append', default=[])
@@ -65,7 +65,6 @@ else:
     write_json(spec_file, {
         'name': src.stem, 'source': str(src), 'brand': a.brand,
         'cover': {},
-        'about': 'brand',
         'removed': [], 'captions': {},
         'figures': {img: f'fig_{pathlib.Path(img).stem}' for img in images},
         'after': [], 'sectionFigures': [],
@@ -97,7 +96,7 @@ def build(art):
     # art.tiles({{'sc1': 'megaphone', 'sc2': 'presentation'}})   ->  assets ic_sc1, ic_sc2
 
     # Diagrams that draw a sentence of the text (labels verbatim), placed with spec.after:
-    # art.flow('flow', '核心流程', [('上传课件', 'file-up', ''), ('教师确认', 'user-check', 'key'), ...])
+    # art.flow('flow', '核心流程', [('上传资料', 'file-up', ''), ('人工核对', 'user-check', 'key'), ...])
     # art.card_flow('stages', '业务流程', [{{'tag': '01', 'title': '…', 'desc': '…'}}, ...])
 
     art.common()                           # logos for header / contact band, icons of the company page

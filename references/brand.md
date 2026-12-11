@@ -1,100 +1,66 @@
-# 品牌预设
+# 品牌配置
 
-一个品牌预设是 `<skill>/assets/brands/<名字>/` 下的一个目录。只给某一份文档用的，也可以放在那份文档的工作目录里，`spec.json` 的 `brand` 写这个子目录的名字。
+默认 `assets/brands/default/brand.json` 为中性灰主题，不含公司名、Logo 或公司介绍。可直接用于无品牌文档。
+
+## 使用自己的品牌
+
+把获授权的素材放在文档工作目录，例如：
 
 ```
-assets/brands/<名字>/
-  brand.json          颜色、字体、logo 文件名、公司介绍页的设置
-  logo_navy.png       深色 logo，用在白底上（封面、页眉）
-  logo_white.png      白色 logo，用在深色色带上
-  symbol_ghost.png    标志图形的极淡版本，透明底，用作封面和公司页的水印
-  about.json          公司介绍页的文字
+_work/proposal/
+  spec.json
+  custom-brand/
+    brand.json
+    logo_dark.png
+    logo_light.png
+    symbol_ghost.png
+    about.json
 ```
 
-## 素材从哪里取
+在 `spec.json` 设置 `"brand": "custom-brand"`。复制默认 `brand.json` 后，按正式品牌手册或用户提供的素材修改。真实品牌文件不放入公开技能仓库。
 
-取官方来源，并在 `brand.json` 的 `source` 里记下来：
+- `name`：品牌简称。
+- `company`：原稿未写公司名称时使用的封面名称。无品牌文档保持空字符串。
+- `source`：素材出处，留在私有工作配置中。
+- `colors`：保留全部键，按同一套颜色体系修改。`amber` 系列只是强调色的字段名，不要求使用琥珀色。
+- `fonts`：`body` 正文与标题、`light` 副标题、`number` 数字、`header` 页眉、`quote` 弯引号。使用交付环境已有的字体。
+- `logo`：可选。`dark`、`light`、`symbolGhost` 分别为深色 Logo、浅色 Logo、淡色标志的 PNG 文件名。未设置的标识不显示。
+- `about`：可选公司介绍配置；只有用户要求添加公司页时启用。
 
-- 颜色：官网样式表里的颜色变量，或品牌手册。打开官网的 CSS，找 `:root` 下的变量和按钮、标题用的颜色。
-- logo：官网上的 SVG。用 `scripts/shot.py` 渲染成高分辨率 PNG（宽 3000 像素左右，透明底）。白色版和淡色版把 SVG 里的填充色替换后再渲染。
-- 公司介绍：用户已有文档里的公司介绍页，逐字使用。没有就问用户要，不要自己写。
+## 颜色字段
 
-不要凭印象配色，也不要用生成的 logo。
+| 字段 | 用途 |
+|---|---|
+| `ink`、`body`、`muted` | 标题、正文、辅助文字 |
+| `brand`、`brandLight`、`deep`、`deeper`、`tileDeep`、`coverFade`、`glow` | 主色、渐变与封面 |
+| `mid`、`soft`、`softLine`、`line` | 箭头、连线与分隔线 |
+| `bg`、`paper`、`tint`、`tintLine`、`ghost` | 浅底、卡片和淡色章序号 |
+| `amber`、`amberShade`、`amberLight`、`amberSoft`、`amberSoftLine` | 强调色及其明暗变化 |
+| `white`、`bandMuted` | 深底上的文字 |
 
-## brand.json
+所有颜色使用 `#RRGGBB`。保证正文、表头和图形标签的对比度。
+
+## 可选公司介绍页
+
+`brand.json` 中设置：
 
 ```json
-{
- "name": "翰渊智能",
- "company": "福州翰渊智能科技有限公司",
- "source": "https://hanyuanai.com，颜色取自站点 CSS 变量，logo 取自官网 SVG",
- "colors": { "ink": "#162941", "brand": "#223F69", "…": "…" },
- "fonts": { "body": "微软雅黑", "light": "微软雅黑 Light", "number": "Cambria", "header": "华文细黑", "quote": "Segoe UI" },
- "logo": { "dark": "logo_navy.png", "light": "logo_white.png", "symbolGhost": "symbol_ghost.png" },
- "about": { "file": "about.json", "title": "关于翰渊", "icons": ["book-open", "clapperboard", "bot"] }
-}
+{"about": {"file": "about.json", "title": "机构介绍", "icons": ["book-open", "blocks"]}}
 ```
 
-`name` 是品牌简称，`company` 是封面上的公司全称（原稿里没有公司名时使用）。
-
-### 颜色
-
-所有键都要有。键名沿用了翰渊的配色（amber 是琥珀色），在别的品牌里把 amber 系列理解为"强调色"。最省事的做法是复制 `hanyuan/brand.json`，再按下表替换。
-
-| 键 | 含义 | 怎么定 |
-|---|---|---|
-| `brand` | 品牌主色，偏深 | 官网的主色。要能做白字的底色 |
-| `brandLight` `deep` `deeper` `tileDeep` `coverFade` | 主色的浅一档和深几档 | 封面面板和图标底的渐变用。从主色调亮、调暗得到 |
-| `ink` | 标题色 | 接近黑的主色 |
-| `body` `muted` | 正文色、说明文字色 | 带一点主色调的深灰和中灰 |
-| `mid` `soft` `softLine` `line` | 箭头、连线、分隔线 | 主色的浅灰调，由深到浅 |
-| `bg` `paper` `tint` `tintLine` `ghost` | 浅底、表格隔行底、分组底、淡色数字 | 很浅的主色调灰 |
-| `glow` | 封面面板右上角的光晕 | 主色的浅亮色 |
-| `amber` | 强调色 | 官网的强调色 |
-| `amberShade` | 强调色的深一档 | 用作白底上的数字和小标签，要看得清 |
-| `amberLight` | 强调色的浅一档 | 用作深色面板上的副标题 |
-| `amberSoft` `amberSoftLine` | 强调色的淡底和它的边线 | |
-| `white` `bandMuted` | 白；深色色带上的次要文字 | |
-
-品牌只有一种主色、没有强调色时，强调色用主色的互补色或品牌手册里的辅助色，并让用户确认。
-
-### 字体
-
-只用用户机器上一定有的字体，即 Windows 和 Office 自带的。
-
-| 键 | 用处 | 翰渊的取值 |
-|---|---|---|
-| `body` | 正文和标题 | 微软雅黑 |
-| `light` | 封面副标题 | 微软雅黑 Light |
-| `number` | 页码、章节号、目录数字（粗斜体） | Cambria |
-| `header` | 页眉里的方案名（斜体） | 华文细黑 |
-| `quote` | 弯引号 | Segoe UI |
-
-### 公司介绍页
-
-`about.json` 是一个列表，按顺序是：
+`about.json` 为内容列表：
 
 ```json
 [
- {"type": "company", "text": "公司全称"},
- {"type": "p", "text": "一段介绍"},
- {"type": "bizhead", "text": "业务一的名称"},
- {"type": "p", "text": "业务一的说明"},
- {"type": "bizhead", "text": "业务二的名称"},
- {"type": "p", "text": "业务二的说明"},
- {"type": "p", "text": "官网　example.com"}
+  {"type": "company", "text": "获授权的机构名称"},
+  {"type": "p", "text": "用户确认的介绍原文"},
+  {"type": "bizhead", "text": "业务名称"},
+  {"type": "p", "text": "用户确认的业务说明"}
 ]
 ```
 
-- 每个 `bizhead` 和它后面的段落是一张卡片，两到四张为宜。`brand.json` 的 `about.icons` 按顺序给每张卡片一个图标。
-- 最后一个 `bizhead` 后面如果有两段，第二段是页面底部色带上的联系方式，格式是"标签、空白、内容"。
-- `about.title` 是这一页的标题。
-- 原稿自己带公司介绍页时用原稿的，不用预设里的。
+设置 `spec.about = "brand"` 才会在原稿没有公司介绍时补入。业务卡片按 `bizhead` 分组，`icons` 按顺序对应；最后一组的第二段可作为底部联系方式。未获授权时不要补写公司介绍、联系方式或宣传结论。
 
 ## 检查
 
-```bash
-python <skill>/scripts/smoke_test.py _work/brand_test --brand=<名字>
-```
-
-看生成的页面：封面面板上白色标题和浅色副标题是否清晰；页眉 logo 是否清楚；表头白字是否清晰；强调色的数字在白底上是否看得清；公司页色带上的 logo 和文字是否清晰。
+重新生成文档，检查封面、页眉、表头和可选介绍页。查看真实标识的清晰度、色彩对比与字体替代情况。检查结果仅针对本次所用品牌和素材。

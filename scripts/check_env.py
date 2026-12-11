@@ -57,7 +57,7 @@ if not apps:
 elif len(apps) == 1:
     print('         note: only one of the two is installed, so the Word/WPS cross-check cannot run; say so when you hand over.')
 
-print('Fonts used by the hanyuan preset')
+print('Fonts used by the default preset')
 try:
     import winreg
     names = []

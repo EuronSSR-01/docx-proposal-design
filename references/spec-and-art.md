@@ -23,9 +23,9 @@ _work/<key>/
 
 | 字段 | 含义 |
 |---|---|
-| `brand` | 品牌预设的名字（`<skill>/assets/brands/` 下的目录名），或工作目录里一个放了 `brand.json` 的子目录。默认 `hanyuan` |
+| `brand` | 品牌预设的名字（`<skill>/assets/brands/` 下的目录名），或工作目录里一个放了 `brand.json` 的子目录。默认 `default` |
 | `cover.title` `cover.sub` `cover.company` `cover.date` | 封面文字。默认从原稿取：标题样式的段落、副标题、以"公司"结尾的段落、含年月的短段落。原稿没有公司名时用品牌预设里的 |
-| `cover.titleLines` | 标题折行的位置，如 `["AI数字人助讲智能体", "培训手册"]`。默认自动：一行放不下时在"方案""手册""报告"这类词前面折 |
+| `cover.titleLines` | 标题折行的位置，如 `["资料管理系统", "使用手册"]`。默认自动：一行放不下时在"方案""手册""报告"这类词前面折 |
 | `about` | `"brand"`：原稿没有公司介绍页时，用品牌预设里的那一页补在最后。不写就不补 |
 | `figures` | 原稿图片对应哪张图：`{"image2.png": "arch"}`。值为 `null` 表示正文里不放这张图，它后面紧跟的图注也一起去掉，这条图注要同时写进 `removed`。没列出的图片默认用 `fig_<文件名>` |
 | `removed` | 有意去掉的原文，逐条写全文。`verify_text.py` 据此不报缺失 |
@@ -62,7 +62,7 @@ def build(art):
 ### 函数
 
 **`art.cover(hero=None, title=None, sub='', company='', date='', hero_pos='50% 50%')`**
-封面底图（logo、面板、主图）。标题等文字由引擎用真实文字叠在上面，所以这里的 `title` 等参数只用来另外出一张带文字的 `cover_preview`，方便先看效果，可以不传。`hero` 是一张图片路径，按 16:9 完整显示；不是 16:9 的图会被裁切，用 `hero_pos` 调整保留哪一部分。没有合适的图就传 `None`。
+封面底图（logo、面板、主图）。标题等文字由引擎用真实文字叠在上面，所以这里的 `title` 等参数只用来另外出一张带文字的 `cover_preview`，方便私下检查效果，可以不传。`hero` 是一张图片路径，按 16:9 完整显示；不是 16:9 的图会被裁切，用 `hero_pos` 调整保留哪一部分。没有合适的图就传 `None`。
 
 **`art.decos(n)`**
 章首数字 `deco_01` 到 `deco_NN`，以及目录页和公司页的装饰。
@@ -72,8 +72,8 @@ def build(art):
 
 ```python
 art.flow('flow', '核心流程', [
-    ('上传课件', 'file-up', ''), ('生成讲稿', 'file-text', ''), ('教师确认', 'user-check', 'key'),
-    ('配音与课件视频', 'mic', ''), ('数字人成片', 'square-user-round', 'opt', '可按需加入'), ('资源输出', 'folder-output', '')])
+    ('上传资料', 'file-up', ''), ('内容整理', 'file-text', ''), ('人工核对', 'user-check', 'key'),
+    ('导出文件', 'folder-output', '')])
 ```
 
 **`art.card_flow(name, eyebrow, cards, footer=None, height=None)`**
@@ -81,9 +81,9 @@ art.flow('flow', '核心流程', [
 
 ```python
 art.card_flow('progress', '递进方式', [
-    {'tag': '01', 'title': '标准解析', 'desc': '理解任务依据'},
-    {'tag': '02', 'title': '案例推演', 'desc': '分析有明确输入和成果的案例'},
-    {'tag': '03', 'title': '项目实践', 'desc': '完成可检查的实践任务'}])
+    {'tag': '01', 'title': '整理', 'desc': '归类输入资料'},
+    {'tag': '02', 'title': '核对', 'desc': '检查条目内容'},
+    {'tag': '03', 'title': '归档', 'desc': '保存确认版本'}])
 ```
 
 **`art.stage(name, img, win_w_cm=13.6, pad_v=.5)`**
@@ -122,7 +122,7 @@ app-window, arrow-left-right, audio-lines, award, blocks, book-open, bot, brush,
 
 ## 自己画图
 
-架构图这类内容没有现成组件，用 `art.render` 写。`examples/` 里三份文档的 `arch()` 都是这样画的，可以照着改。约定：
+架构图这类内容没有现成组件，用 `art.render` 写。绘图约定：
 
 - 单位用 cm，宽度固定 16.4，高度自己定。渲染后看图：内容离底边的距离应该和左右留白差不多（约 0.5cm），既不贴底也不空一大块。
 - 最外层是浅底圆角块：`background:var(--bg); border-radius:.28cm; padding:.5cm`。

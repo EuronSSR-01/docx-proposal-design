@@ -13,7 +13,7 @@ const SKILL = path.resolve(__dirname, '..');
 const ART = path.join(DOC, 'art');
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const SPEC = readJson(path.join(DOC, 'spec.json'));
-const BRAND_DIR = [path.join(DOC, SPEC.brand || 'hanyuan'), path.resolve(SPEC.brand || '.'), path.join(SKILL, 'assets', 'brands', SPEC.brand || 'hanyuan')]
+const BRAND_DIR = [path.join(DOC, SPEC.brand || 'default'), path.resolve(SPEC.brand || '.'), path.join(SKILL, 'assets', 'brands', SPEC.brand || 'default')]
   .find((d) => fs.existsSync(path.join(d, 'brand.json')));
 if (!BRAND_DIR) throw new Error(`brand "${SPEC.brand}" not found`);
 const BRAND = readJson(path.join(BRAND_DIR, 'brand.json'));
@@ -504,7 +504,7 @@ function aboutPage(ch) {
   const inner = new D.Table({
     width: { size: IN, type: WT.DXA }, columnWidths: [WL, IN - WL], layout: D.TableLayoutType.FIXED, borders: TBL_NOBORDERS,
     rows: [new D.TableRow({ children: [
-      plain(WL, [P({ style: 'IconP', children: [img('logo_light', 3.0, { alt: BRAND.name })] })]),
+      plain(WL, [P({ style: 'IconP', children: MAN.logo_light ? [img('logo_light', 3.0, { alt: BRAND.name })] : [] })]),
       plain(IN - WL, [P({ style: 'BandText', children: m ? [T(m[1], { color: C.bandMuted }), T(m[2]), T(m[3], { bold: true, color: C.white })] : [T(site, { color: C.white })] })]),
     ] })],
   });
@@ -652,7 +652,7 @@ const header = new D.Header({ children: [
   new D.Table({
     width: { size: TW, type: WT.DXA }, columnWidths: [HL, TW - HL], layout: D.TableLayoutType.FIXED, borders: TBL_NOBORDERS,
     rows: [new D.TableRow({ children: [
-      hCell(HL, [P({ style: 'IconP', children: [img('logo_dark', 2.0, { alt: BRAND.name })] })]),
+      hCell(HL, [P({ style: 'IconP', children: MAN.logo_dark ? [img('logo_dark', 2.0, { alt: BRAND.name })] : [] })]),
       hCell(TW - HL, [P({ style: 'HeaderP', children: headerTitle })]),
     ] })],
   }),
