@@ -1,0 +1,63 @@
+{
+ "name": "AI数字人课程制作平台解决方案",
+ "source": "AI数字人课程制作平台解决方案-设计样稿.docx",
+ "brand": "hanyuan",
+ "cover": {},
+ "removed": [
+  "课程制作与成片效果示意"
+ ],
+ "figures": {
+  "image2.png": "fig1",
+  "image3.png": "fig2",
+  "image4.png": "fig3",
+  "image5.png": "fig4",
+  "image6.png": "arch"
+ },
+ "after": [
+  {
+   "match": "核心流程是",
+   "asset": "flow",
+   "alt": "核心流程：上传课件、生成讲稿、教师确认、配音与课件视频、数字人成片、资源输出"
+  }
+ ],
+ "tables": [
+  {
+   "layout": "cards",
+   "icons": [
+    "ic_m1",
+    "ic_m2",
+    "ic_m3",
+    "ic_m4",
+    "ic_m5"
+   ]
+  },
+  {
+   "layout": "table",
+   "widths": [
+    3.5,
+    6.1
+   ]
+  }
+ ],
+ "chapters": {
+  "2": {
+   "layout": "iconRows",
+   "icons": [
+    "ic_sc1",
+    "ic_sc2",
+    "ic_sc3",
+    "ic_sc4"
+   ]
+  },
+  "6": {
+   "layout": "cards",
+   "icons": [
+    "ic_v1",
+    "ic_v2",
+    "ic_v3",
+    "ic_v4",
+    "ic_v5"
+   ]
+  }
+ }
+}

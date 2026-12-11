@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+node_modules/
+_work/
+.chrome-profile/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+~$*
+Thumbs.db
+.DS_Store

@@ -1,0 +1,54 @@
+{
+ "name": "翰渊智能",
+ "company": "福州翰渊智能科技有限公司",
+ "source": "https://hanyuanai.com — 颜色取自站点 CSS 变量 --hy-*，logo 取自 /redesign/hy/bilingual.svg",
+ "colors": {
+  "ink": "#162941",
+  "brand": "#223F69",
+  "brandLight": "#2B4D7B",
+  "deep": "#172F52",
+  "deeper": "#132844",
+  "tileDeep": "#1B355C",
+  "coverFade": "#1D3860",
+  "glow": "#91B5DE",
+  "mid": "#6E89AD",
+  "soft": "#B9C9DE",
+  "softLine": "#C9D5E4",
+  "line": "#D6DEEA",
+  "tint": "#E3EAF3",
+  "tintLine": "#C6D3E3",
+  "bg": "#F2F4F7",
+  "paper": "#F8FAFC",
+  "ghost": "#E7ECF3",
+  "amber": "#ED9636",
+  "amberShade": "#D98024",
+  "amberLight": "#F6BC75",
+  "amberSoft": "#F3E4D2",
+  "amberSoftLine": "#E7C9A2",
+  "muted": "#5B697E",
+  "body": "#2F3B4E",
+  "white": "#FFFFFF",
+  "bandMuted": "#C9D6E8"
+ },
+ "fonts": {
+  "body": "微软雅黑",
+  "light": "微软雅黑 Light",
+  "number": "Cambria",
+  "header": "华文细黑",
+  "quote": "Segoe UI"
+ },
+ "logo": {
+  "dark": "logo_navy.png",
+  "light": "logo_white.png",
+  "symbolGhost": "symbol_ghost.png"
+ },
+ "about": {
+  "file": "about.json",
+  "title": "关于翰渊",
+  "icons": [
+   "book-open",
+   "clapperboard",
+   "bot"
+  ]
+ }
+}
